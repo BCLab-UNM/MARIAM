@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DYNAMO: Dynamic Admittance for Non-Prehensile Multi-Robot
+    Transport</title>
+  <meta name="description"
+        content="DYNAMO: dynamic admittance parameterization and optimal
+                 coordinated planning for grasp-free payload transport
+                 with two mobile manipulators. MECC 2026.">
+  <meta name="keywords"
+        content="DYNAMO, admittance control, non-prehensile manipulation,
+                 multi-robot transport, mobile manipulation">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title"
+        content="DYNAMO: Dynamic Admittance for Non-Prehensile
+                 Multi-Robot Transport">
+  <meta property="og:description"
+        content="Two mobile manipulators carry a payload with no grasp
+                 points by adapting arm compliance online. MECC 2026.">
+  <meta property="og:url" content="https://bclab-unm.github.io/MARIAM/">
+  <meta property="og:image"
+        content="https://bclab-unm.github.io/MARIAM/assets/images/fig1_hardware.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans"
+        rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./assets/images/favicon.svg">
+
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]},
+      chtml: {displayAlign: 'center'}
+    };
+  </script>
+  <script defer
+          src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js">
+  </script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">DYNAMO</h1>
+          <h2 class="subtitle is-4 publication-subtitle">
+            Dynamic Admittance Parameterization of Non-Prehensile
+            Multi-Robot Transport with Optimal Coordinated Planning
+          </h2>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://calvinstahoviak.com"
+                 >Calvin Stahoviak</a><sup>1</sup>,
+            </span>
+            <span class="author-block">Xavier Barr<sup>1</sup>,</span>
+            <span class="author-block">G. Matthew Fricke<sup>1</sup>,</span>
+            <span class="author-block">Sachi Barnaby<sup>1</sup>,</span>
+            <span class="author-block">
+              Melanie E. Moses<sup>1,2,3</sup>,
+            </span>
+            <span class="author-block">
+              Jonathon E. Slightam<sup>4</sup>
+            </span>
+          </div>
+
+          <div class="is-size-6 publication-authors">
+            <span class="author-block">
+              <sup>1</sup>Department of Computer Science, University of
+              New Mexico,
+            </span>
+            <span class="author-block">
+              <sup>2</sup>Department of Biology, University of New Mexico,
+            </span>
+            <span class="author-block">
+              <sup>3</sup>Santa Fe Institute,
+            </span>
+            <span class="author-block">
+              <sup>4</sup>Sandia National Laboratories
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-venue mt-3">
+            Modeling, Estimation and Control Conference (MECC) 2026
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- Paper link. Point this at the DOI once it is published. -->
+              <span class="link-block">
+                <a href="./assets/paper/DYNAMO_MECC2026.pdf"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- Code link. -->
+              <span class="link-block">
+                <a href="https://github.com/BCLab-UNM/MARIAM"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="video-grid">
+        <video autoplay muted loop playsinline preload="auto"
+               poster="./assets/images/posters/dynamo_trial_07.jpg"
+               aria-label="DYNAMO hardware trial 7">
+          <source src="./assets/videos/dynamo_trial_07.mp4"
+                  type="video/mp4">
+        </video>
+        <video autoplay muted loop playsinline preload="auto"
+               poster="./assets/images/posters/dynamo_trial_15.jpg"
+               aria-label="DYNAMO hardware trial 15">
+          <source src="./assets/videos/dynamo_trial_15.mp4"
+                  type="video/mp4">
+        </video>
+        <video autoplay muted loop playsinline preload="auto"
+               poster="./assets/images/posters/dynamo_trial_20.jpg"
+               aria-label="DYNAMO hardware trial 20">
+          <source src="./assets/videos/dynamo_trial_20.mp4"
+                  type="video/mp4">
+        </video>
+        <video autoplay muted loop playsinline preload="auto"
+               poster="./assets/images/posters/dynamo_trial_24.jpg"
+               aria-label="DYNAMO hardware trial 24">
+          <source src="./assets/videos/dynamo_trial_24.mp4"
+                  type="video/mp4">
+        </video>
+      </div>
+      <h2 class="subtitle has-text-centered mt-4">
+        Two mobile manipulators carry a payload with no grasp points along
+        an S-curve. <span class="dynamo">Dynamo</span> succeeded in all 20
+        hardware trials; four are shown here in real time.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Non-prehensile coordinated mobile manipulation is challenging
+            because interactions between the robot bases and payload must
+            be managed carefully. We present the <b>Dyn</b>amic
+            <b>A</b>dmittance parameterization of Non-Prehensile
+            <b>M</b>ulti-robot Transport with <b>O</b>ptimal Coordinated
+            Planning (DYNAMO) architecture for payload transport using dual
+            nonholonomic 4DOF mobile manipulators. DYNAMO minimizes snap
+            and angular momentum change along a payload path and adapts arm
+            motion to interaction forces. In hardware experiments DYNAMO
+            achieves longer and more reliable payload transport than
+            position-based methods, providing a practical foundation for
+            multi-robot cooperative grasp-free manipulation.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container is-max-desktop">
+    <!-- Baselines. -->
+    <h2 class="title is-3 has-text-centered">Why Adapt the Compliance?</h2>
+    <div class="content has-text-justified">
+      <p>
+        All three controllers share the same planner and base tracking, so
+        the only difference is how the arms respond to the payload. A
+        position controller holds the end-effectors at a fixed point inside
+        the payload, and a static admittance controller makes each arm a
+        mass-spring-damper with fixed parameters. Neither can absorb the
+        drift in the distance between the robots, and the payload falls.
+      </p>
+    </div>
+    <div class="columns is-centered">
+      <div class="column has-text-centered">
+        <p class="baseline-label">Position control</p>
+        <video autoplay muted loop playsinline controls preload="auto"
+               class="media-frame"
+               poster="./assets/images/posters/position_trial_20.jpg"
+               aria-label="Position control trial: the payload drops">
+          <source src="./assets/videos/position_trial_20.mp4"
+                  type="video/mp4">
+        </video>
+        <p class="figure-caption">
+          0% success; mean distance before the drop 0.13&nbsp;m.
+        </p>
+      </div>
+      <div class="column has-text-centered">
+        <p class="baseline-label">Static admittance control</p>
+        <video autoplay muted loop playsinline controls preload="auto"
+               class="media-frame"
+               poster="./assets/images/posters/static_admittance_trial_19.jpg"
+               aria-label="Static admittance trial: the payload drops">
+          <source src="./assets/videos/static_admittance_trial_19.mp4"
+                  type="video/mp4">
+        </video>
+        <p class="figure-caption">
+          5% perfect (25% counting faulty runs); mean distance
+          0.96&nbsp;m.
+        </p>
+      </div>
+    </div>
+    <!--/ Baselines. -->
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+
+    <!-- Hardware. -->
+    <h3 class="title is-4">The JiANT robots</h3>
+    <div class="columns is-vcentered">
+      <div class="column is-half">
+        <img src="./assets/images/fig1_hardware.jpg" class="media-frame"
+             alt="A JiANT robot with labeled components, and two JiANTs,
+                  Monica and Ross, holding a payload between flat-plate
+                  end-effectors.">
+      </div>
+      <div class="column content has-text-justified">
+        <p>
+          Monica and Ross are Joint Integrated Admittance, Navigation, and
+          Transport (JiANT) robots: skid-steer bases built from low-cost
+          and 3D-printed parts. Each carries a PincherX-100 4-DOF arm whose
+          gripper is replaced by a flat plate with a consumer-grade
+          force-sensing resistor (FSR).
+        </p>
+        <p>
+          A Teensy 4.0 running micro-ROS drives the wheels, and an Intel
+          NUC runs the ROS&nbsp;2 nodes. A Vicon motion-capture system
+          supplies the poses of both robots and the payload. The payload is
+          an 87&nbsp;g cardboard box, more than either arm's rated
+          payload.
+        </p>
+      </div>
+    </div>
+    <!--/ Hardware. -->
+
+    <!-- Control architecture. -->
+    <h3 class="title is-4 mt-5">Control architecture</h3>
+    <div class="content has-text-justified">
+      <p>
+        This diagram did not fit in the paper. It shows the loop for one
+        robot. Off-board, the coordinated planner produces a desired pose,
+        and PD and PID controllers turn the longitudinal, lateral, and
+        heading errors measured by Vicon into velocity commands. On the base, wheel
+        PID loops track those commands. On the arm, a parameter estimator
+        uses the inter-robot distance to update the admittance controller,
+        which responds to the force measured by the FSR.
+      </p>
+    </div>
+    <img src="./assets/images/control_architecture.png" class="media-frame"
+         alt="Block diagram of the control architecture, split into
+              external compute, mobile base, and manipulator subsystems.">
+    <!--/ Control architecture. -->
+
+    <!-- Dynamic admittance. -->
+    <h3 class="title is-4 mt-6">Dynamic admittance parameterization</h3>
+    <div class="columns">
+      <div class="column is-5">
+        <img src="./assets/images/fig2_setup.png" class="media-frame"
+             alt="(a) Side view of the two robots and payload with virtual
+                  set points and contact forces. (b) Top view with robot,
+                  manipulator-base, and payload frames and heading angles.">
+        <p class="figure-caption">
+          (a) Side view of the transport setup. (b) Top view of the
+          payload, mobile base, and manipulator base poses, with heading
+          adjustment angles \(\theta_\mathrm{M}\) and
+          \(\theta_\mathrm{R}\).
+        </p>
+      </div>
+      <div class="column content has-text-justified">
+        <p>
+          Each arm behaves as a mass-spring-damper about a virtual set
+          point \(x_v\) placed inside the payload, so it presses on the box
+          with a controlled force:
+        </p>
+        <div class="equation">
+          \[ F_\mathrm{ext} = M\ddot{x} + B\dot{x} + K(x - x_v) \]
+        </div>
+        <p>
+          With fixed parameters this only works at one inter-robot
+          distance, and that distance changes as the bases drift. DYNAMO
+          updates the stiffness and set point online from the error
+          \(e = \lVert \mathbf{p}_\mathrm{M} - \mathbf{p}_\mathrm{R}
+          \rVert\) between the robots:
+        </p>
+        <div class="equation">
+          \[ x_v' = x_v + \alpha_x e, \qquad K' = K + \alpha_K e \]
+        </div>
+        <div class="equation">
+          \[ F_\mathrm{ext} = M\ddot{x} + B\dot{x}
+             + (K + \alpha_K e)(x - x_v - \alpha_x e) \]
+        </div>
+        <p>
+          The gain \(\alpha_x\) keeps the virtual set point fixed relative
+          to the payload, and \(\alpha_K\) regulates contact force as the
+          spacing changes while keeping the damping above the critical
+          value. The controller runs at 500&nbsp;Hz, and each arm rotates
+          so the two end-effectors stay collinear.
+        </p>
+      </div>
+    </div>
+    <!--/ Dynamic admittance. -->
+
+    <!-- Planner. -->
+    <h3 class="title is-4 mt-5">Optimal coordinated planning</h3>
+    <div class="content has-text-justified">
+      <p>
+        The planner works on the payload pose \((x, y, \phi)\) and places
+        the two bases on either side of it. A sequential convex quadratic
+        program co-optimizes four terms: minimum snap of the payload path,
+        minimum change of angular momentum, soft alignment of the payload
+        yaw with the path tangent, and tracking of a reference S-path
+        between the start and goal:
+      </p>
+    </div>
+    <div class="equation">
+      \[
+      \begin{aligned}
+        \min_{X, Y, \Phi}\;
+          & w_\mathrm{track}\left(\lVert X - X^\mathrm{ref} \rVert^2
+            + \lVert Y - Y^\mathrm{ref} \rVert^2\right) \\
+          & + w_\mathrm{snap}\left(\lVert D_4 X \rVert^2
+            + \lVert D_4 Y \rVert^2\right) \\
+          & + w_{\dot{L}} \lVert D_2 \Phi \rVert^2
+          + w_{\ddot{L}} \lVert D_3 \Phi \rVert^2
+          + w_\mathrm{align} \lVert r^{(j)} \rVert^2
+      \end{aligned}
+      \]
+    </div>
+    <div class="content has-text-justified">
+      <p>
+        The yaw-tangent alignment term \(r^{(j)}\) is linearized about the
+        previous iterate, so each iteration is a banded,
+        positive-definite QP that solves in \(O(N)\). The animation below
+        shows the planned motion of the payload and both robots.
+      </p>
+    </div>
+    <video autoplay muted loop playsinline preload="auto"
+           class="media-frame"
+           poster="./assets/images/posters/coordinated_planner.jpg"
+           aria-label="Animation of the coordinated plan: the payload and
+                       both robots follow an S-shaped path.">
+      <source src="./assets/videos/coordinated_planner.mp4"
+              type="video/mp4">
+    </video>
+    <!--/ Planner. -->
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container is-max-desktop">
+    <!-- Results. -->
+    <h2 class="title is-3 has-text-centered">Results</h2>
+    <div class="content has-text-justified">
+      <p>
+        Each controller ran 20 trials on left and right S-curves. DYNAMO
+        completed all 20 without dropping the payload, reaching the full
+        2.2&nbsp;m path, which was limited only by the size of the Vicon
+        workspace. It transported the payload significantly farther than
+        both position control and static admittance (Welch's
+        \(t\)-test, \(p &lt; 0.001\)).
+      </p>
+    </div>
+    <div class="table-container">
+      <table class="table is-fullwidth is-hoverable results-table">
+        <thead>
+          <tr>
+            <th>Controller</th>
+            <th>Perfect</th>
+            <th>Faulty</th>
+            <th>Mean distance [95% CI]</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Position control</td>
+            <td>0%</td>
+            <td>0%</td>
+            <td>0.13&nbsp;m [0.11, 0.16]</td>
+          </tr>
+          <tr>
+            <td>Static admittance</td>
+            <td>5%</td>
+            <td>20%</td>
+            <td>0.96&nbsp;m [0.52, 1.4]</td>
+          </tr>
+          <tr>
+            <th>DYNAMO (dynamic admittance)</th>
+            <th>100%</th>
+            <th>0%</th>
+            <th>2.2&nbsp;m (full path)</th>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="figure-caption mb-5">
+      A faulty trial reached the goal, but the payload visibly shifted or
+      twisted along the way.
+    </p>
+
+    <div class="columns">
+      <div class="column">
+        <img src="./assets/images/fig3_trajectory.png" class="media-frame"
+             alt="Desired and measured paths of Monica, Ross, and the
+                  payload along an S-curve, with contact force below.">
+        <p class="figure-caption">
+          <strong>Trajectory and contact force under DYNAMO.</strong>
+          Desired (dashed) and mean measured (solid) paths with standard
+          deviation shaded. Contact forces stay bounded throughout
+          transport.
+        </p>
+      </div>
+      <div class="column">
+        <img src="./assets/images/fig4_results.png" class="media-frame"
+             alt="Violin plots of distance traveled and bar chart of
+                  success rate for the three controllers.">
+        <p class="figure-caption">
+          <strong>Distance traveled and success rate.</strong> Boxes show
+          the interquartile range and black lines the 95% confidence
+          interval of the median. Green bars are perfect trials; orange
+          bars are faulty trials.
+        </p>
+      </div>
+    </div>
+    <!--/ Results. -->
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <!-- Replace with the IFAC-PapersOnLine entry once the DOI exists. -->
+    <pre><code>@inproceedings{stahoviak2026dynamo,
+  title     = {Dynamic Admittance Parameterization of Non-Prehensile
+               Multi-Robot Transport with Optimal Coordinated Planning},
+  author    = {Stahoviak, Calvin and Barr, Xavier and Fricke, G. Matthew
+               and Barnaby, Sachi and Moses, Melanie E.
+               and Slightam, Jonathon E.},
+  booktitle = {Modeling, Estimation and Control Conference (MECC)},
+  year      = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container is-max-desktop content acknowledgements">
+    <h2 class="title is-5">Acknowledgements</h2>
+    <p>
+      This work was supported by Sandia subcontract 2417427, Multi-Agent
+      Robust Intelligent Autonomous Manipulation (MARIAM), under LDRD
+      229360: Science of Intelligent Autonomous Manipulation (SIAM). We
+      thank Fernando Moreu and Mahsa Sanei of the Smart Management of
+      Infrastructure Laboratory (SMILab) for access to their Vicon system,
+      which was supported by the Office of Naval Research, Structural
+      Reliability ONR 331, under Grant No. 13620990 (Award No.
+      N00014-22-1-2638) and Grant No. 13106652 (Award No.
+      N00014-21-1-2929). We are grateful to Carter Frost for helpful
+      discussions and early contributions to this work.
+    </p>
+    <p>
+      Sandia National Laboratories is a multi-mission laboratory managed
+      and operated by National Technology &amp; Engineering Solutions of
+      Sandia, LLC., a wholly owned subsidiary of Honeywell International,
+      Inc., for the U.S. Department of Energy's National Nuclear Security
+      Administration under contract DE-NA000352. This work describes
+      objective technical results and analysis. Any subjective views or
+      opinions that might be expressed do not necessarily represent the
+      views of the U.S. Department of Energy or the United States
+      Government.
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="./assets/paper/DYNAMO_MECC2026.pdf"
+         aria-label="Paper PDF">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="https://github.com/BCLab-UNM/MARIAM"
+         aria-label="Code on GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            This website is licensed under a
+            <a rel="license"
+               href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            The template is borrowed from
+            <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
