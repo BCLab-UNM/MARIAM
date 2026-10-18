@@ -45,16 +45,15 @@
 </head>
 <body>
 
-<section class="hero">
+<section class="hero fade-in">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">DYNAMO</h1>
-          <h2 class="subtitle is-4 publication-subtitle">
+          <h1 class="title is-1 publication-title">
             Dynamic Admittance Parameterization of Non-Prehensile
             Multi-Robot Transport with Optimal Coordinated Planning
-          </h2>
+          </h1>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
               <a href="https://calvinstahoviak.com"
@@ -121,7 +120,7 @@
   </div>
 </section>
 
-<section class="hero teaser">
+<section class="hero teaser fade-in">
   <div class="container is-max-desktop">
     <div class="hero-body">
       <div class="video-grid">
@@ -159,7 +158,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section fade-in">
   <div class="container is-max-desktop">
     <!-- Abstract. -->
     <div class="columns is-centered has-text-centered">
@@ -187,7 +186,7 @@
   </div>
 </section>
 
-<section class="section pt-0">
+<section class="section pt-0 fade-in">
   <div class="container is-max-desktop">
     <!-- Baselines. -->
     <h2 class="title is-3 has-text-centered">Why Adapt the Compliance?</h2>
@@ -234,7 +233,7 @@
   </div>
 </section>
 
-<section class="section pt-0">
+<section class="section pt-0 fade-in">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Method</h2>
 
@@ -246,6 +245,10 @@
              alt="A JiANT robot with labeled components, and two JiANTs,
                   Monica and Ross, holding a payload between flat-plate
                   end-effectors.">
+        <p class="figure-caption has-text-centered">
+          A labeled JiANT robot (left) and the pair, Monica and Ross,
+          holding a payload between flat-plate end-effectors (right).
+        </p>
       </div>
       <div class="column content has-text-justified">
         <p>
@@ -270,7 +273,7 @@
     <h3 class="title is-4 mt-5">Control architecture</h3>
     <div class="content has-text-justified">
       <p>
-        This diagram did not fit in the paper. It shows the loop for one
+        This diagram shows the full control loop for one
         robot. Off-board, the coordinated planner produces a desired pose,
         and PD and PID controllers turn the longitudinal, lateral, and
         heading errors measured by Vicon into velocity commands. On the base, wheel
@@ -282,6 +285,12 @@
     <img src="./assets/images/control_architecture.png" class="media-frame"
          alt="Block diagram of the control architecture, split into
               external compute, mobile base, and manipulator subsystems.">
+    <p class="figure-caption has-text-centered">
+      Per-robot control loop, split across off-board compute (coodinated 
+      planning and vision) and on-board compute (mobile base and manipulator control). 
+      Dynamic admittance parameterization is 
+      highlighted in yellow and computed on each robots on-board computer in real time.
+    </p>
     <!--/ Control architecture. -->
 
     <!-- Dynamic admittance. -->
@@ -315,9 +324,29 @@
           \(e = \lVert \mathbf{p}_\mathrm{M} - \mathbf{p}_\mathrm{R}
           \rVert\) between the robots:
         </p>
-        <div class="equation">
-          \[ x_v' = x_v + \alpha_x e, \qquad K' = K + \alpha_K e \]
+        <div class="table-container">
+          <table class="table is-fullwidth update-rules-table">
+            <thead>
+              <tr>
+                <th colspan="2">Admittance parameter update rules</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Virtual set point</td>
+                <td>\( x_v' = x_v + \alpha_x e \)</td>
+              </tr>
+              <tr>
+                <td>Stiffness</td>
+                <td>\( K' = K + \alpha_K e \)</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+        <p>
+          Substituting these updates into the admittance law gives the
+          full dynamic admittance parameterization:
+        </p>
         <div class="equation">
           \[ F_\mathrm{ext} = M\ddot{x} + B\dot{x}
              + (K + \alpha_K e)(x - x_v - \alpha_x e) \]
@@ -359,7 +388,7 @@
       \end{aligned}
       \]
     </div>
-    <div class="content has-text-justified">
+    <div class="content has-text-justified mb-0">
       <p>
         The yaw-tangent alignment term \(r^{(j)}\) is linearized about the
         previous iterate, so each iteration is a banded,
@@ -375,11 +404,14 @@
       <source src="./assets/videos/coordinated_planner.mp4"
               type="video/mp4">
     </video>
+    <p class="figure-caption has-text-centered">
+      A render of a coordinated planned trajectory.
+    </p>
     <!--/ Planner. -->
   </div>
 </section>
 
-<section class="section pt-0">
+<section class="section pt-0 fade-in">
   <div class="container is-max-desktop">
     <!-- Results. -->
     <h2 class="title is-3 has-text-centered">Results</h2>
@@ -458,7 +490,7 @@
   </div>
 </section>
 
-<section class="section" id="BibTeX">
+<section class="section fade-in" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title">BibTeX</h2>
     <!-- Replace with the IFAC-PapersOnLine entry once the DOI exists. -->
@@ -474,7 +506,18 @@
   </div>
 </section>
 
-<section class="section pt-0">
+<section class="section pt-0 fade-in">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Contact</h2>
+    <p class="has-text-centered">
+      If you have any questions, please feel free to contact Calvin
+      Stahoviak (<a href="mailto:cjstahoviak@gmail.com"
+                   >cjstahoviak@gmail.com</a>).
+    </p>
+  </div>
+</section>
+
+<section class="section pt-0 fade-in">
   <div class="container is-max-desktop content acknowledgements">
     <h2 class="title is-5">Acknowledgements</h2>
     <p>
