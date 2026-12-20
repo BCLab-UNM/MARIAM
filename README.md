@@ -1,5 +1,14 @@
 # MARIAM (Multi-Agent Robust & Intelligent Autonomous Manipulation)
 
+<p align="center">
+  <img src="doc/images/dynamo_trial_20.gif" width="480" alt="Two small mobile manipulators carry a payload between flat-plate end-effectors across a lab floor, with no grasp on it.">
+  <br><sub>DYNAMO, hardware trial 20, at 3&times; speed</sub>
+</p>
+
+Two mobile manipulators carry a payload between them with no grasp. **DYNAMO** plans a payload path that minimizes snap and angular-momentum change and adapts each arm's admittance to the contact forces; it completed all 20 hardware trials (MECC 2026). The code used in the paper, coordinated planner included, is on the [`ICRA2026`](https://github.com/BCLab-UNM/MARIAM/tree/ICRA2026) branch.
+
+**Project page, paper and videos: [bclab-unm.github.io/MARIAM](https://bclab-unm.github.io/MARIAM/)**
+
 ## Installation
 
 Assuming a prior install of `ros-humble-desktop-full`.
